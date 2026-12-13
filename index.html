@@ -9,49 +9,120 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 </head>
 <body>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" role="status" aria-live="polite">
+        <div class="loader-content">
+            <img src="assets/logo.png" alt="Government of Moeezland" class="loader-logo">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2>Government of Moeezland</h2>
+            <p id="loadingText">Preparing your experience...</p>
+            <p class="loader-message">Great things take time. Thank you for your patience.</p>
+        </div>
+    </div>
 
     <!-- Universal Government Header -->
     <div id="site-header"></div>
 
     <main>
+        <section class="website-notice">
+            <div class="website-notice__content">
+                <div class="website-notice__icon">ℹ</div>
+                <div>
+                    <h2>Website Under Development</h2>
+                    <p>
+                        We're making changes and improvements to our website
+                        as quickly as possible. Thank you for your patience.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-<section class="website-notice">
-    <div class="website-notice__content">
-        <div class="website-notice__icon">ℹ</div>
-
-        <div>
-            <h2>Website Under Development</h2>
-            <p>
-                We're making changes and improvements to our website
-                as quickly as possible. Thank you for your patience.
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="homepage-hero" aria-label="Government of Moeezland introduction">
-    <div class="homepage-hero__text">
-        <h1>Welcome to Moeezland.com</h1>
-
-        <p class="homepage-hero__subtitle">
-            The official website of the Government of Moeezland.
-        </p>
-
-        <p class="homepage-hero__description">
-A peaceful micronation inspired by the Montevideo Convention, committed to diplomacy and cooperation, not separatism. Long live Pakistan! 🇵🇰
-        </p>
-    </div>
-</section>
-
+        <section class="homepage-hero" aria-label="Government of Moeezland introduction">
+            <div class="homepage-hero__text">
+                <h1>Welcome to Moeezland.com</h1>
+                <p class="homepage-hero__subtitle">
+                    The official website of the Government of Moeezland.
+                </p>
+                <p class="homepage-hero__description">
+                    A peaceful micronation inspired by the Montevideo Convention, committed to diplomacy and cooperation, not separatism. Long live Pakistan! 🇵🇰
+                </p>
+            </div>
+        </section>
     </main>
 
     <div id="site-footer"></div>
 
     <script src="js/header.js"></script>
     <script src="js/footer.js"></script>
+
+    <!-- Loading Screen Controller -->
+    <script>
+    (() => {
+        const loadingScreen = document.getElementById("loadingScreen");
+        if (!loadingScreen) return;
+
+        const startedAt = Date.now();
+        const minimumDisplayTime = 700;
+        const stableDOMTime = 1800;
+        const maximumDisplayTime = 12000;
+
+        let pageLoaded = document.readyState === "complete";
+        let lastDOMChange = Date.now();
+        let dismissed = false;
+
+        const observer = new MutationObserver(() => {
+            lastDOMChange = Date.now();
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+
+        function hideLoadingScreen() {
+            if (dismissed) return;
+            dismissed = true;
+            observer.disconnect();
+
+            loadingScreen.classList.add("loading-screen-hidden");
+
+            window.setTimeout(() => {
+                loadingScreen.remove();
+            }, 350);
+        }
+
+        function checkIfReady() {
+            if (dismissed || !pageLoaded) return;
+
+            const elapsed = Date.now() - startedAt;
+            const domHasSettled = Date.now() - lastDOMChange >= stableDOMTime;
+
+            if (
+                (elapsed >= minimumDisplayTime && domHasSettled) ||
+                elapsed >= maximumDisplayTime
+            ) {
+                hideLoadingScreen();
+                return;
+            }
+
+            window.setTimeout(checkIfReady, 200);
+        }
+
+        if (!pageLoaded) {
+            window.addEventListener("load", () => {
+                pageLoaded = true;
+                lastDOMChange = Date.now();
+                checkIfReady();
+            }, { once: true });
+        } else {
+            checkIfReady();
+        }
+    })();
+    </script>
 
 </body>
 </html>
