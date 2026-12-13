@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#641b2b">
+    <title>Website Manager | Moeezland</title>
+    <style>
+        :root {
+            color-scheme: only light;
+            --maroon: #641b2b;
+            --maroon-dark: #4d1421;
+            --ink: #202833;
+            --muted: #687586;
+            --page: #f3f5f8;
+            --line: #dce2e9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { min-height: 100%; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            background: var(--page);
+            color: var(--ink);
+        }
+
+        /* Same overall header proportions and logo placement as the public portal */
+        .manager-header {
+            min-height: 70px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            background: var(--maroon);
+        }
+
+        .manager-header__inner {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .manager-header__logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            flex: 0 0 48px;
+            margin-right: 16px;
+        }
+
+        .manager-header h1 {
+            color: #fff;
+            font-size: 28px;
+            line-height: 1.2;
+            font-weight: 500;
+            letter-spacing: -0.35px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 56px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 36px 34px 30px;
+            background: #fff;
+            border: 1px solid #e5e9ef;
+            border-radius: 10px;
+            box-shadow: 0 8px 28px rgba(26, 39, 55, 0.08);
+        }
+
+        .card-mark {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 9px;
+            background: #f5e9ec;
+            color: var(--maroon);
+        }
+
+        .card-mark svg { width: 23px; height: 23px; }
+
+        .eyebrow {
+            margin-bottom: 8px;
+            color: var(--maroon);
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .login-card h2 {
+            margin-bottom: 9px;
+            color: #202b38;
+            font-size: 25px;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        .intro {
+            margin-bottom: 27px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .field { margin-bottom: 18px; }
+
+        .field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #303b49;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .field input {
+            display: block;
+            width: 100%;
+            height: 45px;
+            padding: 0 13px;
+            border: 1px solid #cfd6df;
+            border-radius: 5px;
+            outline: none;
+            background: #fff;
+            color: #202833;
+            font: inherit;
+            font-size: 14px;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+        .field input:focus {
+            border-color: var(--maroon);
+            box-shadow: 0 0 0 3px rgba(100, 27, 43, .12);
+        }
+
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 76px; }
+
+        .show-password {
+            position: absolute;
+            top: 50%;
+            right: 11px;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: var(--maroon);
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 5px;
+            border: 0;
+            border-radius: 5px;
+            background: var(--maroon);
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            transition: background .15s ease, transform .15s ease;
+        }
+
+        .submit-button:hover { background: var(--maroon-dark); }
+        .submit-button:active { transform: translateY(1px); }
+        .submit-button:disabled { opacity: .65; cursor: wait; }
+
+        .message {
+            display: none;
+            margin-top: 16px;
+            padding: 11px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            color: #842029;
+            background: #f8d7da;
+            border: 1px solid #f1aeb5;
+        }
+
+        .message.info {
+            display: block;
+            color: #35465a;
+            background: #eef2f6;
+            border: 1px solid #d9e0e8;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #edf0f3;
+            color: #697586;
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .security-note svg {
+            flex: 0 0 15px;
+            width: 15px;
+            height: 15px;
+            margin-top: 1px;
+            color: #687586;
+        }
+
+        footer {
+            padding: 18px 20px;
+            color: #7a8491;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 768px) {
+            .manager-header__inner { padding: 0 16px; }
+            .manager-header__logo {
+                width: 36px;
+                height: 36px;
+                flex-basis: 36px;
+                margin-right: 12px;
+            }
+            .manager-header h1 { font-size: 22px; }
+        }
+
+        @media (max-width: 480px) {
+            .manager-header { min-height: 64px; }
+            .manager-header__inner { padding: 0 12px; }
+            .manager-header__logo {
+                width: 32px;
+                height: 32px;
+                flex-basis: 32px;
+            }
+            .manager-header h1 { font-size: 18px; }
+            main { padding: 34px 16px; }
+            .login-card { padding: 29px 23px 24px; }
+            .login-card h2 { font-size: 23px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="manager-header">
+        <div class="manager-header__inner">
+            <img src="assets/images/logo.png" class="manager-header__logo" alt="Moeezland emblem">
+            <h1>Moeezland Website Manager</h1>
+        </div>
+    </header>
+
+    <main>
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="card-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    <path d="M12 14v3"></path>
+                </svg>
+            </div>
+
+            <p class="eyebrow">Restricted government access</p>
+            <h2 id="login-title">Employee sign in</h2>
+            <p class="intro">This portal is reserved for authorised government personnel. Sign in using your registered government account.</p>
+
+            <form id="login-form">
+                <div class="field">
+                    <label for="email">Government email address</label>
+                    <input id="email" name="email" type="email" placeholder="name@moeezland.com"
+                           autocomplete="username" required maxlength="254">
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input id="password" name="password" type="password" placeholder="Enter your password"
+                               autocomplete="current-password" required>
+                        <button class="show-password" id="show-password" type="button">Show</button>
+                    </div>
+                </div>
+
+                <button class="submit-button" id="submit-button" type="submit">Sign in securely</button>
+                <div class="message" id="form-message" role="alert" aria-live="polite"></div>
+            </form>
+
+            <div class="security-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span>Access is restricted and subject to identity and authorisation checks. Unauthorised access attempts are not permitted.</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>Government of Moeezland · Website Management System</footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+        /*
+         * IMPORTANT: Replace this object with the Firebase web app config
+         * from Firebase Console > Project settings > Your apps.
+         * Never put a service-account/private key in this file.
+         */
+const firebaseConfig = {
+  apiKey: "AIzaSyCYxZRvhGOSO6KntJKFB8cQdlE5a2XVAaQ",
+  authDomain: "moeezland-id.firebaseapp.com",
+  projectId: "moeezland-id",
+  storageBucket: "moeezland-id.firebasestorage.app",
+  messagingSenderId: "979635453691",
+  appId: "1:979635453691:web:29d320a19c635972273a5e"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const form = document.getElementById("login-form");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const submitButton = document.getElementById("submit-button");
+        const message = document.getElementById("form-message");
+        const showPassword = document.getElementById("show-password");
+
+        showPassword.addEventListener("click", () => {
+            const showing = passwordInput.type === "text";
+            passwordInput.type = showing ? "password" : "text";
+            showPassword.textContent = showing ? "Show" : "Hide";
+        });
+
+        function showMessage(text, type = "error") {
+            message.textContent = text;
+            message.className = `message ${type}`;
+        }
+
+        function friendlyAuthError(errorCode) {
+            if (errorCode === "auth/invalid-credential" ||
+                errorCode === "auth/user-not-found" ||
+                errorCode === "auth/wrong-password") {
+                return "The email address or password is incorrect, or this account is not authorised.";
+            }
+            if (errorCode === "auth/too-many-requests") {
+                return "Sign-in is temporarily unavailable. Please try again later.";
+            }
+            if (errorCode === "auth/network-request-failed") {
+                return "A network error occurred. Check your connection and try again.";
+            }
+            return "Sign-in could not be completed. Please try again.";
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            message.className = "message";
+            submitButton.disabled = true;
+            submitButton.textContent = "Verifying credentials…";
+
+            let signedInUser = null;
+
+            try {
+                const enteredEmail = emailInput.value.trim().toLowerCase();
+                const credential = await signInWithEmailAndPassword(
+                    auth,
+                    enteredEmail,
+                    passwordInput.value
+                );
+
+                signedInUser = credential.user;
+
+                // The authenticated Firebase UID must have its own allowlist document.
+                // Expected Firestore path: Website-manager/{Firebase Auth UID}
+                const adminRef = doc(db, "Website-manager", signedInUser.uid);
+                const adminSnapshot = await getDoc(adminRef);
+
+                if (!adminSnapshot.exists()) {
+                    await signOut(auth);
+                    throw new Error("NOT_AUTHORISED");
+                }
+
+                const adminData = adminSnapshot.data();
+                const approvedEmail = String(adminData.email || "").trim().toLowerCase();
+
+                // Check both the authenticated UID (document path) and registered email.
+                if (approvedEmail !== signedInUser.email?.trim().toLowerCase()) {
+                    await signOut(auth);
+                    throw new Error("NOT_AUTHORISED");
+                }
+
+                if (adminData.active === false) {
+                    await signOut(auth);
+                    throw new Error("NOT_AUTHORISED");
+                }
+
+                // Do not allow an unverified email address into the manager portal.
+                if (!signedInUser.emailVerified) {
+                    await signOut(auth);
+                    throw new Error("EMAIL_NOT_VERIFIED");
+                }
+
+                window.location.replace("dashboard.html");
+            } catch (error) {
+                if (error.message === "NOT_AUTHORISED") {
+                    showMessage("Access denied. This Firebase account is not authorised to use the Website Manager.");
+                } else if (error.message === "EMAIL_NOT_VERIFIED") {
+                    showMessage("Please verify your email address before accessing the Website Manager.");
+                } else if (error.code) {
+                    showMessage(friendlyAuthError(error.code));
+                } else {
+                    showMessage("Verification failed. Please try again or contact the system administrator.");
+                    console.error("Website Manager sign-in error:", error);
+                }
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Sign in securely";
+            }
+        });
+    </script>
+</body>
+</html>

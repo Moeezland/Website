@@ -1,0 +1,1200 @@
+
+/* FORCE LIGHT MODE ACROSS THE WEBSITE */
+
+:root {
+    color-scheme: only light;
+}
+
+html {
+    color-scheme: only light;
+    background-color: #ffffff;
+}
+
+body {
+    color-scheme: only light;
+    background-color: #f4f6f9;
+    color: #222222;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+    height:70px;
+    background:#0071CE;
+    display:flex;
+    align-items:center;
+}
+
+.header-content{
+    width:100%;
+    display:flex;
+    align-items:center;
+    padding:0 24px;
+}
+
+.logo{
+    width:48px;
+    height:48px;
+    object-fit:contain;
+    margin-right:16px;
+}
+
+header h1{
+    color:white;
+    font-size:28px;
+    font-weight:500;
+}
+
+/* ==========================================
+   RESPONSIVE HEADER
+========================================== */
+
+@media (max-width: 768px){
+
+    .header-content{
+        padding:0 16px;
+    }
+
+    .logo{
+        width:36px;
+        height:36px;
+        margin-right:12px;
+    }
+
+    header h1{
+        font-size:22px;
+    }
+
+}
+
+@media (max-width:480px){
+
+    header{
+        height:64px;
+    }
+
+    .header-content{
+        padding:0 12px;
+    }
+
+    .logo{
+        width:32px;
+        height:32px;
+    }
+
+    header h1{
+        font-size:18px;
+    }
+
+}
+
+
+/* =================================
+   OFFICIAL GOVERNMENT BANNER
+================================= */
+
+.gov-banner {
+    background-color: #f1f1f1;
+    border-bottom: 1px solid #ccc;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #1b1b1b;
+    width: 100%;
+}
+
+.gov-banner__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.25rem 1rem;
+}
+
+.gov-banner__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.gov-banner__icon img {
+    width: 28px;
+    height: 28px;
+}
+
+.gov-banner__icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.gov-banner__text {
+    font-weight: 500;
+    margin-right: auto;
+}
+
+.gov-banner__toggle {
+    background: none;
+    border: none;
+    color: #005ea2;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.1s;
+}
+
+.gov-banner__toggle:hover {
+    border-bottom-color: currentColor;
+}
+
+.gov-banner__toggle:focus-visible {
+    outline: 2px solid #005ea2;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.gov-banner__toggle-icon {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.gov-banner__toggle[aria-expanded="true"] .gov-banner__toggle-icon {
+    transform: rotate(180deg);
+}
+
+.gov-banner__panel {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 0;
+    padding: 0 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    max-height: 0;
+    overflow: hidden;
+
+    transition: opacity 0.2s ease, transform 0.2s ease, max-height 0.25s ease;
+}
+
+.gov-banner__panel.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    max-height: 500px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+}
+
+.gov-banner__panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .gov-banner__panel-content {
+        flex-direction: row;
+        gap: 2rem;
+    }
+}
+
+.gov-banner__panel-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.gov-banner__panel-item strong {
+    font-weight: 700;
+    color: #1e1e1e;
+}
+
+.gov-banner__panel-item span {
+    color: #3d3d3d;
+}
+
+@media (max-width: 640px) {
+    .gov-banner__header {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .gov-banner {
+        z-index: 9;
+    }
+
+    .gov-banner__text {
+        width: auto;
+        text-align: left;
+        font-size: 0.8rem;
+    }
+
+    .gov-banner__icon {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .gov-banner__toggle {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 0.8rem;
+    }
+}
+
+.header-search {
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    height: 38px;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.header-search input {
+    width: 190px;
+    height: 100%;
+    padding: 0 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    color: #222;
+}
+
+.header-search button {
+    height: 100%;
+    padding: 0 12px;
+    border: none;
+    background: #d9efff;
+    color: #0071CE;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.header-search button:hover {
+    background: #c4e6ff;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .header-search {
+        height: 34px;
+        width: 38px;
+        margin-left: auto;
+    }
+
+    .header-search input {
+        display: none;
+    }
+
+    .header-search button {
+        width: 38px;
+        padding: 0;
+        height: 34px;
+    }
+}
+
+.header-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333333;
+}
+
+.header-search button svg {
+    stroke: #0071CE;
+}
+
+/* Desktop */
+.mobile-search-toggle {
+    display: none !important;
+}
+
+/* Mobile search */
+@media (max-width: 600px) {
+
+    header {
+        position: relative;
+    }
+
+    .header-search {
+        width: 38px;
+        height: 34px;
+        margin-left: auto;
+        background: #d9efff;
+    }
+
+    .header-search input {
+        display: none;
+    }
+
+    .desktop-search-submit {
+        display: none !important;
+    }
+
+    .mobile-search-toggle {
+        display: flex !important;
+        width: 38px;
+        height: 34px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: #d9efff;
+        color: #0071CE;
+        cursor: pointer;
+    }
+
+    .header-search.mobile-open {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 52px;
+        margin: 0;
+        padding: 7px 12px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border-radius: 0;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+        z-index: 1000;
+    }
+
+    .header-search.mobile-open input {
+        display: block;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        height: 38px;
+        border: 1px solid #cccccc;
+        border-radius: 3px;
+    }
+
+    .header-search.mobile-open .mobile-search-toggle {
+        height: 38px;
+        width: 42px;
+        flex-shrink: 0;
+    }
+}
+
+/* Hide mobile title on desktop */
+.mobile-title {
+    display: none;
+}
+
+/* Mobile header title */
+@media (max-width: 600px) {
+    .desktop-title {
+        display: none;
+    }
+
+    .mobile-title {
+        display: inline;
+    }
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+    margin-right: 16px;
+}
+
+.header-nav a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.header-nav a:hover {
+    color: #d9efff;
+}
+
+.header-nav svg {
+    flex-shrink: 0;
+}
+
+/* Hide hamburger on desktop */
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .header-content {
+        position: relative;
+    }
+
+    /* Hide desktop navigation */
+    .header-nav {
+        display: none;
+    }
+
+    /* Hide desktop search */
+    .header-search {
+        display: none;
+    }
+
+    /* Hamburger button */
+    .mobile-menu-toggle {
+        display: flex;
+        margin-left: auto;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 4px;
+        background: #d9efff;
+        color: #0071CE;
+        cursor: pointer;
+    }
+
+    .mobile-menu-toggle:hover {
+        background: #c4e6ff;
+    }
+
+} /* CLOSE THE FIRST MOBILE MEDIA QUERY */
+
+/* Mobile dropdown positioning */
+@media (max-width: 600px) {
+
+    header {
+        position: relative;
+        z-index: 1001;
+    }
+
+    .header-content {
+        position: static;
+    }
+
+    .header-nav.mobile-open,
+    .header-search.mobile-open {
+        display: flex;
+        position: absolute;
+        left: 0;
+        right: 0;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        border-radius: 0;
+        background: #ffffff;
+        z-index: 1000;
+    }
+
+    .header-nav.mobile-open {
+        top: 100%;
+        padding: 12px 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.10);
+    }
+
+    .header-nav.mobile-open a {
+        color: #0071CE;
+        padding: 13px 4px;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 15px;
+    }
+
+    .header-search.mobile-open {
+        top: calc(100% + 169px);
+        height: 52px;
+        padding: 7px 12px;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.10);
+    }
+
+    .header-search.mobile-open input {
+        display: block;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        height: 36px;
+        border: 1px solid #cccccc;
+        border-radius: 3px;
+        padding: 0 10px;
+    }
+
+    .header-search.mobile-open button {
+        display: flex;
+        height: 36px;
+        width: 42px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        background: #d9efff;
+        color: #0071CE;
+    }
+}
+
+
+/* =================================
+   UNIVERSAL GOVERNMENT FOOTER
+================================= */
+
+.site-footer {
+    background: #DCEBFA;
+    color: #17365D;
+    padding: 35px 24px 18px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-brand h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 28px 0;
+}
+
+.footer-links a {
+    color: #0071CE;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #d9efff;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 28px 16px 18px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+#site-footer {
+    margin-top: auto;
+}
+
+.site-footer {
+    margin-top: 0;
+}
+
+.footer-brand-heading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: fit-content;
+    margin-bottom: 6px;
+}
+
+.footer-brand-heading img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    object-fit: contain;
+}
+
+.footer-brand-heading h2 {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.site-footer {
+    border-top: 4px solid #0071CE;
+}
+
+/* Ko-fi Support Button */
+
+.kofi-support-button {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 22px;
+    background: #72a4f2;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.kofi-support-button:hover {
+    background: #568bdc;
+}
+
+@media (max-width: 600px) {
+    .kofi-support-button {
+        display: block;
+        width: fit-content;
+        margin: 14px auto 0;
+        text-align: center;
+    }
+}
+
+.footer-brand-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.footer-brand-heading h2 {
+    margin: 0;
+}
+
+.footer-brand-heading img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* Website Development Notice */
+
+.development-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #fff4d6;
+    color: #765515;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    border-bottom: 1px solid #f0dfb3;
+}
+
+.development-dot {
+    width: 8px;
+    height: 8px;
+    background: #e5a000;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .development-notice {
+        font-size: 12px;
+        padding: 10px;
+    }
+}
+
+/* =================================
+   WEBSITE DEVELOPMENT PAGE
+================================= */
+
+.development-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    min-height: 550px;
+    background: #f4f6f9;
+    text-align: center;
+}
+
+.development-content {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+.development-icon {
+    font-size: 48px;
+    color: #0071CE;
+    margin-bottom: 22px;
+}
+
+.development-label {
+    color: #0071CE;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.development-content h1 {
+    color: #17365D;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.development-description {
+    color: #333;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.development-message {
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+.development-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #e4effb;
+    color: #0071CE;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.development-dot {
+    width: 9px;
+    height: 9px;
+    background: #e5a000;
+    border-radius: 50%;
+}
+
+.development-thanks {
+    margin-top: 25px;
+    color: #8792a2;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .development-page {
+        min-height: 480px;
+        padding: 45px 22px;
+    }
+
+    .development-description {
+        font-size: 16px;
+    }
+
+    .development-message {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE HEADER LAYOUT FIX
+   Navigation and search share one mobile panel.
+   No fixed-height offsets: the panel grows naturally.
+========================================= */
+.header-tools {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    min-width: 0;
+}
+
+.header-tools .header-nav {
+    margin-left: 0;
+    margin-right: 16px;
+    flex-wrap: nowrap;
+}
+
+.header-tools .header-search {
+    flex: 0 0 auto;
+    margin-left: 0;
+}
+
+@media (max-width: 600px) {
+    header {
+        height: 64px;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .header-content {
+        height: 100%;
+        position: relative;
+    }
+
+    .header-tools {
+        display: none;
+    }
+
+    .header-tools.mobile-open {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        margin: 0;
+        padding: 8px 16px 14px;
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        background: #ffffff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+        z-index: 1000;
+    }
+
+    .header-tools .header-nav {
+        display: flex;
+        position: static;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .header-tools .header-nav a {
+        display: flex;
+        width: 100%;
+        padding: 12px 4px;
+        color: #0071CE;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 15px;
+    }
+
+    .header-tools .header-search {
+        display: flex;
+        position: static;
+        width: 100%;
+        height: 42px;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        background: #ffffff;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+        box-shadow: none;
+        overflow: hidden;
+    }
+
+    .header-tools .header-search input {
+        display: block;
+        flex: 1 1 auto;
+        width: 0;
+        min-width: 0;
+        height: 100%;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 0;
+        background: #ffffff;
+    }
+
+    .header-tools .header-search button {
+        display: flex;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 100%;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        background: #d9efff;
+        color: #0071CE;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        flex: 0 0 40px;
+        margin-left: auto;
+    }
+}
+
+
+/* =========================================
+   GOVERNMENT TRAVEL ADVISORY NOTICE
+   Placed between the official-site banner and
+   the main blue website header.
+========================================= */
+.government-alert {
+    width: 100%;
+    background: #fff4d6;
+    color: #3d3421;
+    border-bottom: 1px solid #ead49a;
+    border-left: 5px solid #e5a000;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.government-alert__inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 11px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.government-alert__label {
+    flex: 0 0 auto;
+    font-weight: 700;
+    color: #5d4300;
+}
+
+.government-alert__message {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .government-alert__inner {
+        padding: 10px 14px;
+        display: block;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .government-alert__label {
+        display: inline;
+        margin-right: 3px;
+    }
+}
+
+
+/* ========================================
+   HOMEPAGE HERO
+======================================== */
+
+.homepage-hero {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    height: clamp(300px, 25vw, 420px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 35px max(6vw, calc((100vw - 1240px) / 2));
+    box-sizing: border-box;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.60), rgba(255, 255, 255, 0.60)),
+        url('/assets/images/hero.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 4px solid #0071CE;
+}
+
+/* Simple information card, positioned on the left */
+.homepage-hero__text {
+    width: min(490px, 100%);
+    padding: 26px 30px;
+    box-sizing: border-box;
+    background: #026EC3;
+    color: #ffffff;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+}
+
+.homepage-hero__text h1 {
+    margin: 0 0 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+}
+
+.homepage-hero__subtitle {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+.homepage-hero__description {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .homepage-hero {
+        min-height: 300px;
+        height: auto;
+        padding: 32px 18px;
+        background-position: center;
+    }
+
+    .homepage-hero__text {
+        width: 100%;
+        max-width: 490px;
+        padding: 22px 21px;
+    }
+
+    .homepage-hero__text h1 {
+        font-size: 30px;
+    }
+
+    .homepage-hero__subtitle {
+        font-size: 16px;
+    }
+
+    .homepage-hero__description {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .homepage-hero {
+        padding: 24px 12px;
+    }
+
+    .homepage-hero__text {
+        padding: 19px 17px;
+    }
+}
+
+/* =================================
+   WEBSITE DEVELOPMENT NOTICE
+================================= */
+
+.website-notice {
+    width: 100%;
+    padding: 22px 24px;
+    background: #f4f8fc;
+}
+
+.website-notice__content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #d5e4f2;
+    border-left: 5px solid #026EC3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.website-notice__icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e5f1fc;
+    color: #026EC3;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.website-notice__content h2 {
+    margin: 0 0 5px;
+    color: #17365D;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.website-notice__content p {
+    margin: 0;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .website-notice {
+        padding: 16px 12px;
+    }
+
+    .website-notice__content {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .website-notice__content h2 {
+        font-size: 15px;
+    }
+
+    .website-notice__content p {
+        font-size: 13px;
+    }
+}
