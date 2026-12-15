@@ -1292,3 +1292,69 @@ header h1{
         font-size: 14px;
     }
 }
+/* GUM affiliation mark beside the government identity */
+.header-affiliation {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+    margin-left: 18px;
+}
+
+.header-affiliation__divider {
+    display: block;
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.header-affiliation__frame {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 5px;
+    border: 1px solid black;
+    background: #d9efff;
+    border-radius: 2px;
+    line-height: 0;
+}
+
+.header-affiliation__logo {
+    display: block;
+    width: auto;
+    height: 44px;
+    max-width: 120px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .header-affiliation {
+        gap: 10px;
+        margin-left: 12px;
+    }
+
+    .header-affiliation__divider {
+        height: 30px;
+    }
+
+    .header-affiliation__logo {
+        height: 38px;
+        max-width: 96px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-affiliation {
+        gap: 7px;
+        margin-left: 8px;
+    }
+
+    .header-affiliation__divider {
+        height: 26px;
+    }
+
+    .header-affiliation__logo {
+        height: 32px;
+        max-width: 76px;
+    }
+}
